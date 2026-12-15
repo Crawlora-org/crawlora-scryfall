@@ -1,0 +1,2355 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.AdvancedFilterField": {
+      "properties": {
+        "allows_entry": {
+          "type": "boolean"
+        },
+        "allows_exclusion": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/scryfall.AdvancedFilterOption"
+          },
+          "type": "array"
+        },
+        "placeholder": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/scryfall.AdvancedFilterOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.AdvancedFilterOption": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "group": {
+          "type": "string"
+        },
+        "item": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "polarity": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.AdvancedFilterSection": {
+      "properties": {
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "help": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "repeatable": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.AdvancedFilters": {
+      "properties": {
+        "fields": {
+          "items": {
+            "$ref": "#/definitions/scryfall.AdvancedFilterField"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/scryfall.AdvancedFilterSection"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.CollectionIdentifier": {
+      "properties": {
+        "collector_number": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "illustration_id": {
+          "type": "string"
+        },
+        "mtgo_id": {
+          "type": "integer"
+        },
+        "multiverse_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "oracle_id": {
+          "type": "string"
+        },
+        "set": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.CollectionRequest": {
+      "properties": {
+        "identifiers": {
+          "items": {
+            "$ref": "#/definitions/scryfall.CollectionIdentifier"
+          },
+          "maxItems": 75,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "identifiers"
+      ],
+      "type": "object"
+    },
+    "scryfall.FilterValues": {
+      "properties": {
+        "autocomplete_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "bulk_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "bulk_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "card_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "card_id_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "catalog_names": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_faces": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_versions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "manifest_orders": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ruling_id_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "search_formats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "search_orders": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "search_unique": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "set_id_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sort_directions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tag_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.PrintingTag": {
+      "properties": {
+        "card_name_previews": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.Response": {
+      "properties": {
+        "content_type": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "file_url": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.TagPage": {
+      "properties": {
+        "next_page": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.TaggerFilterValues": {
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/scryfall.TaggerRelationshipGroup"
+          },
+          "type": "array"
+        },
+        "relationships": {
+          "items": {
+            "$ref": "#/definitions/scryfall.TaggerRelationship"
+          },
+          "type": "array"
+        },
+        "tag_kinds": {
+          "items": {
+            "$ref": "#/definitions/scryfall.TaggerKind"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.TaggerKind": {
+      "properties": {
+        "classifier": {
+          "type": "string"
+        },
+        "foreign_key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.TaggerRelationship": {
+      "properties": {
+        "classifier": {
+          "type": "string"
+        },
+        "foreign_key": {
+          "type": "string"
+        },
+        "inverse_classifier": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "scryfall.TaggerRelationshipGroup": {
+      "properties": {
+        "classifiers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "foreign_key": {
+          "type": "string"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/scryfall/bulk-data": {
+      "get": {
+        "description": "List Scryfall bulk datasets with their types, freshness, sizes, content types, and download URLs. Discover card files, rulings, Oracle tags, and art tags here. This call returns metadata for the published files.",
+        "operationId": "scryfall-bulk-index",
+        "parameters": [
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Scryfall bulk file metadata",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/bulk-data/lookup": {
+      "get": {
+        "description": "Get download metadata for a Scryfall bulk file by dataset type or UUID. Use format=file for the official JSONL gzip URL. Use art_tags for illustration tags and oracle_tags for rules and gameplay tags.",
+        "operationId": "scryfall-bulk",
+        "parameters": [
+          {
+            "description": "Bulk file type. Supply type or id",
+            "enum": [
+              "oracle_cards",
+              "unique_artwork",
+              "default_cards",
+              "all_cards",
+              "rulings",
+              "art_tags",
+              "oracle_tags"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Scryfall bulk record UUID. Supply id or type",
+            "in": "query",
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "description": "Return JSON metadata or the bulk file URL",
+            "enum": [
+              "json",
+              "file"
+            ],
+            "in": "query",
+            "name": "format",
+            "type": "string"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Scryfall bulk metadata or a file URL",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/cards/autocomplete": {
+      "get": {
+        "description": "Get candidate card names for a partial query. Use this to resolve a spelling before exact name lookup. Set include_extras to include names of extra cards such as tokens. An empty suggestion array is a valid response.",
+        "operationId": "scryfall-autocomplete",
+        "parameters": [
+          {
+            "description": "Partial card name up to 1,000 characters",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "thal"
+          },
+          {
+            "description": "Include extra card types such as tokens and emblems",
+            "in": "query",
+            "name": "include_extras",
+            "type": "boolean"
+          },
+          {
+            "description": "Return JSON",
+            "enum": [
+              "json"
+            ],
+            "in": "query",
+            "name": "format",
+            "type": "string"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Suggest Scryfall card names",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/cards/collection": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Resolve up to 75 card identifiers in one read. Each item uses one of eight accepted identifier shapes. The response keeps matching cards in source order and includes unresolved entries in not_found. Use this when you already have card IDs, names, or collector numbers.",
+        "operationId": "scryfall-collection",
+        "parameters": [
+          {
+            "description": "One to 75 card identifiers",
+            "in": "body",
+            "name": "request",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/scryfall.CollectionRequest"
+            }
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve a collection of Scryfall card identifiers",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/cards/lookup": {
+      "get": {
+        "description": "Get one printing by Scryfall UUID, set and collector number, or Multiverse, MTGO, Arena, TCGplayer, or Cardmarket ID. For collector lookup, send set and collector_number and optionally lang. For other kinds, send id. Image output returns the official URL for the selected face and version.",
+        "operationId": "scryfall-card",
+        "parameters": [
+          {
+            "description": "Card identifier namespace",
+            "enum": [
+              "id",
+              "collector",
+              "multiverse",
+              "mtgo",
+              "arena",
+              "tcgplayer",
+              "cardmarket"
+            ],
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "type": "string",
+            "x-example": "collector"
+          },
+          {
+            "description": "ID in the namespace selected by kind",
+            "in": "query",
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "description": "Set code from the sets index",
+            "in": "query",
+            "name": "set",
+            "type": "string",
+            "x-example": "trc"
+          },
+          {
+            "description": "Printing collector number as text, including any suffix",
+            "in": "query",
+            "name": "collector_number",
+            "type": "string",
+            "x-example": "499"
+          },
+          {
+            "description": "Printing language code",
+            "enum": [
+              "en",
+              "es",
+              "fr",
+              "de",
+              "it",
+              "pt",
+              "ja",
+              "ko",
+              "ru",
+              "zhs",
+              "zht",
+              "he",
+              "la",
+              "grc",
+              "ar",
+              "sa",
+              "ph",
+              "qya",
+              "dw",
+              "tlh"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "description": "Choose JSON, plain text, or a card image URL",
+            "enum": [
+              "json",
+              "text",
+              "image"
+            ],
+            "in": "query",
+            "name": "format",
+            "type": "string"
+          },
+          {
+            "description": "Select the back of a double-faced card for image output. Omission selects the front",
+            "enum": [
+              "back"
+            ],
+            "in": "query",
+            "name": "face",
+            "type": "string"
+          },
+          {
+            "description": "Select an image variant. The default is display",
+            "enum": [
+              "png",
+              "small",
+              "normal",
+              "large",
+              "border_crop",
+              "art_crop",
+              "thumb",
+              "grid",
+              "display",
+              "crop",
+              "art"
+            ],
+            "in": "query",
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Scryfall card printing by identifier",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/cards/manifest": {
+      "get": {
+        "description": "List a page of compact printing records with IDs, set codes, collector numbers, languages, and data and image update timestamps. Choose a printing language and sort by release or image update date. Follow the source paging fields for additional pages.",
+        "operationId": "scryfall-manifest",
+        "parameters": [
+          {
+            "description": "Printing language code",
+            "enum": [
+              "en",
+              "es",
+              "fr",
+              "de",
+              "it",
+              "pt",
+              "ja",
+              "ko",
+              "ru",
+              "zhs",
+              "zht",
+              "he",
+              "la",
+              "grc",
+              "ar",
+              "sa",
+              "ph",
+              "qya",
+              "dw",
+              "tlh"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "description": "Descending ordering by release or image update",
+            "enum": [
+              "released",
+              "imageupdated"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string"
+          },
+          {
+            "description": "Page number starting at 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Scryfall card manifest page",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/cards/named": {
+      "get": {
+        "description": "Find one card by exact or fuzzy name. Supply exactly one of exact and fuzzy and optionally a set code to select a printing. Choose JSON for card details, plain text for readable rules text, or image for the selected printing image URL.",
+        "operationId": "scryfall-named",
+        "parameters": [
+          {
+            "description": "Exact card name",
+            "in": "query",
+            "name": "exact",
+            "type": "string"
+          },
+          {
+            "description": "Partial or approximate card name",
+            "in": "query",
+            "name": "fuzzy",
+            "type": "string"
+          },
+          {
+            "description": "Set code from the sets index",
+            "in": "query",
+            "name": "set",
+            "type": "string"
+          },
+          {
+            "description": "Choose JSON, plain text, or a card image URL",
+            "enum": [
+              "json",
+              "text",
+              "image"
+            ],
+            "in": "query",
+            "name": "format",
+            "type": "string"
+          },
+          {
+            "description": "Select the back of a double-faced card for image output. Omission selects the front",
+            "enum": [
+              "back"
+            ],
+            "in": "query",
+            "name": "face",
+            "type": "string"
+          },
+          {
+            "description": "Select an image variant. The default is display",
+            "enum": [
+              "png",
+              "small",
+              "normal",
+              "large",
+              "border_crop",
+              "art_crop",
+              "thumb",
+              "grid",
+              "display",
+              "crop",
+              "art"
+            ],
+            "in": "query",
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Find a Scryfall card by name",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/cards/random": {
+      "get": {
+        "description": "Get one random printing, optionally limited by a Scryfall search expression. Use q for a color, set, type, tag, or any other native search expression. Choose JSON, plain text, or the official image URL.",
+        "operationId": "scryfall-random",
+        "parameters": [
+          {
+            "description": "Optional Scryfall search expression up to 1,000 characters",
+            "in": "query",
+            "name": "q",
+            "type": "string"
+          },
+          {
+            "description": "Choose JSON, plain text, or a card image URL",
+            "enum": [
+              "json",
+              "text",
+              "image"
+            ],
+            "in": "query",
+            "name": "format",
+            "type": "string"
+          },
+          {
+            "description": "Select the back of a double-faced card for image output. Omission selects the front",
+            "enum": [
+              "back"
+            ],
+            "in": "query",
+            "name": "face",
+            "type": "string"
+          },
+          {
+            "description": "Select an image variant. The default is display",
+            "enum": [
+              "png",
+              "small",
+              "normal",
+              "large",
+              "border_crop",
+              "art_crop",
+              "thumb",
+              "grid",
+              "display",
+              "crop",
+              "art"
+            ],
+            "in": "query",
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a random Scryfall card",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/cards/rulings": {
+      "get": {
+        "description": "Get a card ruling list using a Scryfall UUID, collector number plus set, or Multiverse, MTGO, or Arena ID. Each ruling carries its publication date, source, and comment. An empty list means the card has no rulings.",
+        "operationId": "scryfall-rulings",
+        "parameters": [
+          {
+            "description": "Card identifier namespace for rulings",
+            "enum": [
+              "id",
+              "collector",
+              "multiverse",
+              "mtgo",
+              "arena"
+            ],
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "type": "string",
+            "x-example": "collector"
+          },
+          {
+            "description": "ID in the namespace selected by kind",
+            "in": "query",
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "description": "Set code from the sets index",
+            "in": "query",
+            "name": "set",
+            "type": "string",
+            "x-example": "trc"
+          },
+          {
+            "description": "Printing collector number as text, including any suffix",
+            "in": "query",
+            "name": "collector_number",
+            "type": "string",
+            "x-example": "499"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get official rulings for a Scryfall card",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/cards/search": {
+      "get": {
+        "description": "Find Magic cards using Scryfall syntax for names, rules text, set types, rarities, legality, prices, languages, art tags, or Oracle tags. Combine q with uniqueness, sorting, inclusion switches, and page. JSON returns cards and paging fields. CSV returns text for the selected page.",
+        "operationId": "scryfall-search",
+        "parameters": [
+          {
+            "description": "Scryfall search expression up to 1,000 characters",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "t:dragon r:mythic year>=2025"
+          },
+          {
+            "description": "Result deduplication mode",
+            "enum": [
+              "cards",
+              "art",
+              "prints"
+            ],
+            "in": "query",
+            "name": "unique",
+            "type": "string"
+          },
+          {
+            "description": "Sort field",
+            "enum": [
+              "name",
+              "set",
+              "released",
+              "rarity",
+              "color",
+              "usd",
+              "tix",
+              "eur",
+              "cmc",
+              "power",
+              "toughness",
+              "edhrec",
+              "penny",
+              "artist",
+              "review"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string",
+            "x-example": "usd"
+          },
+          {
+            "description": "Sort direction",
+            "enum": [
+              "auto",
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "dir",
+            "type": "string"
+          },
+          {
+            "description": "Include extra card types such as tokens and emblems",
+            "in": "query",
+            "name": "include_extras",
+            "type": "boolean"
+          },
+          {
+            "description": "Include cards printed in all languages",
+            "in": "query",
+            "name": "include_multilingual",
+            "type": "boolean"
+          },
+          {
+            "description": "Include rare print variations",
+            "in": "query",
+            "name": "include_variations",
+            "type": "boolean"
+          },
+          {
+            "description": "Page number starting at 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Return card list JSON or CSV text",
+            "enum": [
+              "json",
+              "csv"
+            ],
+            "in": "query",
+            "name": "format",
+            "type": "string"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Scryfall cards",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/cards/search/filters": {
+      "get": {
+        "description": "Read Scryfall's current public Advanced Search form controls and their native values, labels, groups, and symbol suggestions. Includes card and printing filters, sets, formats, comparison operators, and display options.",
+        "operationId": "scryfall-advanced-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.AdvancedFilters"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Scryfall Advanced Search controls",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/catalog": {
+      "get": {
+        "description": "List the current values for a named Magic catalog, such as card names, supertypes, creature types, keyword abilities, land types, or watermarks. Use the returned vocabulary to build card searches and validate user inputs.",
+        "operationId": "scryfall-catalog",
+        "parameters": [
+          {
+            "description": "Scryfall catalog name",
+            "enum": [
+              "card-names",
+              "artist-names",
+              "word-bank",
+              "supertypes",
+              "card-types",
+              "artifact-types",
+              "battle-types",
+              "creature-types",
+              "enchantment-types",
+              "land-types",
+              "planeswalker-types",
+              "spell-types",
+              "powers",
+              "toughnesses",
+              "loyalties",
+              "keyword-abilities",
+              "keyword-actions",
+              "ability-words",
+              "flavor-words",
+              "watermarks"
+            ],
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "type": "string",
+            "x-example": "creature-types"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Scryfall terms catalog",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/filters": {
+      "get": {
+        "description": "Get the fixed Scryfall route options, including search modes, identifier namespaces, languages, card views, manifest orders, catalogs, bulk files, and tag types.",
+        "operationId": "scryfall-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.FilterValues"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Scryfall parameter values",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/migrations": {
+      "get": {
+        "description": "List one page of Scryfall migration records so stored card identifiers can be reconciled after an ID is replaced or removed. Records include the migration ID, strategy, date, old card ID, and any replacement key provided by Scryfall.",
+        "operationId": "scryfall-migrations",
+        "parameters": [
+          {
+            "description": "Page number starting at 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Scryfall ID migrations",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/migrations/lookup": {
+      "get": {
+        "description": "Get an individual migration by its migration UUID from the migrations list. Read the strategy, old identifier, date, and any replacement identifier to update references to the affected card.",
+        "operationId": "scryfall-migration",
+        "parameters": [
+          {
+            "description": "Migration UUID from the migrations list",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "c0793a29-fc56-4af9-b334-ec9b012a9433"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Scryfall ID migration",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/sets": {
+      "get": {
+        "description": "Get the Magic set index with set codes, release dates, set types, card counts, icons, and parent set codes where available. Use set_type as the native set taxonomy and use codes in card search or set lookup.",
+        "operationId": "scryfall-sets",
+        "parameters": [
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Scryfall sets",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/sets/lookup": {
+      "get": {
+        "description": "Find a single Magic set by its set code, Scryfall UUID, or TCGplayer group ID. Returns set type, release date, card counts, icon and links when supplied. Use the sets index to discover set codes.",
+        "operationId": "scryfall-set",
+        "parameters": [
+          {
+            "description": "Set identifier namespace",
+            "enum": [
+              "code",
+              "id",
+              "tcgplayer"
+            ],
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "type": "string",
+            "x-example": "code"
+          },
+          {
+            "description": "ID in the selected set namespace",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "trk"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Scryfall set",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/symbology": {
+      "get": {
+        "description": "List recognized Magic symbols with their text, descriptions, mana values, and official artwork URLs. Use this to discover the symbols accepted in a mana cost or represented in card text.",
+        "operationId": "scryfall-symbology",
+        "parameters": [
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Scryfall mana and game symbols",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/symbology/parse-mana": {
+      "get": {
+        "description": "Parse a mana cost such as RUx into canonical symbols. Get the normalized cost, mana value, colors, and color classification. Use symbology to look up the meanings and artwork of individual symbols.",
+        "operationId": "scryfall-parse-mana",
+        "parameters": [
+          {
+            "description": "Mana cost in Scryfall notation, such as RUx",
+            "in": "query",
+            "name": "cost",
+            "required": true,
+            "type": "string",
+            "x-example": "{2}{W}{U}"
+          },
+          {
+            "description": "Indent the JSON response",
+            "in": "query",
+            "name": "pretty",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.Response"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Parse a Magic mana cost",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/tagger/filters": {
+      "get": {
+        "description": "Read the public Tagger configuration for artwork, card, and printing tag kinds, every relationship classifier, and the grouped relationship filters including hidden options. This endpoint discovers the taxonomy; tag records and assignment data are returned by scryfall-tags only for its public art and Oracle exports.",
+        "operationId": "scryfall-tagger-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.TaggerFilterValues"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover public Scryfall Tagger kinds and relationship filters",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/tagger/printing/lookup": {
+      "get": {
+        "description": "Read the public Tagger page for a known Printing tag slug. Returns the canonical page, title, description, and the source's card-name preview.",
+        "operationId": "scryfall-printing-tag",
+        "parameters": [
+          {
+            "description": "Exact Printing tag slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "frame-eld-adventure"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.PrintingTag"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Scryfall Printing tag metadata",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    },
+    "/scryfall/tags": {
+      "get": {
+        "description": "Page through one official tag export or look up a tag by UUID, exact slug, or exact published alias. Preserves native tag hierarchy, aliases, taggings, and annotations.",
+        "operationId": "scryfall-tags",
+        "parameters": [
+          {
+            "description": "Tag dataset",
+            "enum": [
+              "art_tags",
+              "oracle_tags"
+            ],
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "type": "string",
+            "x-example": "oracle_tags"
+          },
+          {
+            "description": "Exact tag UUID",
+            "in": "query",
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "description": "Exact tag slug",
+            "in": "query",
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "description": "Exact published tag alias",
+            "in": "query",
+            "name": "alias",
+            "type": "string"
+          },
+          {
+            "description": "One-based page number",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Tags per page. Defaults to 20",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer",
+            "x-example": 3
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/scryfall.TagPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Scryfall art and Oracle tags",
+        "tags": [
+          "scryfall"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "scryfall"
+    }
+  ]
+}

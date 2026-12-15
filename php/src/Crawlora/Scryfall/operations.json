@@ -1,0 +1,1664 @@
+{
+  "platform": "scryfall",
+  "operationCount": 22,
+  "operationIds": [
+    "scryfall-advanced-filters",
+    "scryfall-autocomplete",
+    "scryfall-bulk",
+    "scryfall-bulk-index",
+    "scryfall-card",
+    "scryfall-catalog",
+    "scryfall-collection",
+    "scryfall-filters",
+    "scryfall-manifest",
+    "scryfall-migration",
+    "scryfall-migrations",
+    "scryfall-named",
+    "scryfall-parse-mana",
+    "scryfall-printing-tag",
+    "scryfall-random",
+    "scryfall-rulings",
+    "scryfall-search",
+    "scryfall-set",
+    "scryfall-sets",
+    "scryfall-symbology",
+    "scryfall-tagger-filters",
+    "scryfall-tags"
+  ],
+  "methods": {
+    "bulk_index": "scryfall-bulk-index",
+    "bulk": "scryfall-bulk",
+    "autocomplete": "scryfall-autocomplete",
+    "collection": "scryfall-collection",
+    "card": "scryfall-card",
+    "manifest": "scryfall-manifest",
+    "named": "scryfall-named",
+    "random": "scryfall-random",
+    "rulings": "scryfall-rulings",
+    "search": "scryfall-search",
+    "advanced_filters": "scryfall-advanced-filters",
+    "catalog": "scryfall-catalog",
+    "filters": "scryfall-filters",
+    "migrations": "scryfall-migrations",
+    "migration": "scryfall-migration",
+    "sets": "scryfall-sets",
+    "set": "scryfall-set",
+    "symbology": "scryfall-symbology",
+    "parse_mana": "scryfall-parse-mana",
+    "tagger_filters": "scryfall-tagger-filters",
+    "printing_tag": "scryfall-printing-tag",
+    "tags": "scryfall-tags"
+  },
+  "operations": {
+    "scryfall-bulk-index": {
+      "id": "scryfall-bulk-index",
+      "method": "GET",
+      "path": "/scryfall/bulk-data",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-bulk": {
+      "id": "scryfall-bulk",
+      "method": "GET",
+      "path": "/scryfall/bulk-data/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "oracle_cards",
+            "unique_artwork",
+            "default_cards",
+            "all_cards",
+            "rulings",
+            "art_tags",
+            "oracle_tags"
+          ]
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "json",
+            "file"
+          ]
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Bulk file type. Supply type or id",
+          "enum": [
+            "oracle_cards",
+            "unique_artwork",
+            "default_cards",
+            "all_cards",
+            "rulings",
+            "art_tags",
+            "oracle_tags"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Scryfall bulk record UUID. Supply id or type",
+          "in": "query",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "Return JSON metadata or the bulk file URL",
+          "enum": [
+            "json",
+            "file"
+          ],
+          "in": "query",
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-autocomplete": {
+      "id": "scryfall-autocomplete",
+      "method": "GET",
+      "path": "/scryfall/cards/autocomplete",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "include_extras",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "json"
+          ]
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial card name up to 1,000 characters",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "thal"
+        },
+        {
+          "description": "Include extra card types such as tokens and emblems",
+          "in": "query",
+          "name": "include_extras",
+          "type": "boolean"
+        },
+        {
+          "description": "Return JSON",
+          "enum": [
+            "json"
+          ],
+          "in": "query",
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-collection": {
+      "id": "scryfall-collection",
+      "method": "POST",
+      "path": "/scryfall/cards/collection",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": "request",
+      "bodyRequired": true,
+      "params": [
+        {
+          "description": "One to 75 card identifiers",
+          "in": "body",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/scryfall.CollectionRequest"
+          }
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-card": {
+      "id": "scryfall-card",
+      "method": "GET",
+      "path": "/scryfall/cards/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "kind",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "id",
+            "collector",
+            "multiverse",
+            "mtgo",
+            "arena",
+            "tcgplayer",
+            "cardmarket"
+          ]
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "collector_number",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "es",
+            "fr",
+            "de",
+            "it",
+            "pt",
+            "ja",
+            "ko",
+            "ru",
+            "zhs",
+            "zht",
+            "he",
+            "la",
+            "grc",
+            "ar",
+            "sa",
+            "ph",
+            "qya",
+            "dw",
+            "tlh"
+          ]
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "json",
+            "text",
+            "image"
+          ]
+        },
+        {
+          "name": "face",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "back"
+          ]
+        },
+        {
+          "name": "version",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "png",
+            "small",
+            "normal",
+            "large",
+            "border_crop",
+            "art_crop",
+            "thumb",
+            "grid",
+            "display",
+            "crop",
+            "art"
+          ]
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Card identifier namespace",
+          "enum": [
+            "id",
+            "collector",
+            "multiverse",
+            "mtgo",
+            "arena",
+            "tcgplayer",
+            "cardmarket"
+          ],
+          "in": "query",
+          "name": "kind",
+          "required": true,
+          "type": "string",
+          "x-example": "collector"
+        },
+        {
+          "description": "ID in the namespace selected by kind",
+          "in": "query",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "Set code from the sets index",
+          "in": "query",
+          "name": "set",
+          "type": "string",
+          "x-example": "trc"
+        },
+        {
+          "description": "Printing collector number as text, including any suffix",
+          "in": "query",
+          "name": "collector_number",
+          "type": "string",
+          "x-example": "499"
+        },
+        {
+          "description": "Printing language code",
+          "enum": [
+            "en",
+            "es",
+            "fr",
+            "de",
+            "it",
+            "pt",
+            "ja",
+            "ko",
+            "ru",
+            "zhs",
+            "zht",
+            "he",
+            "la",
+            "grc",
+            "ar",
+            "sa",
+            "ph",
+            "qya",
+            "dw",
+            "tlh"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        },
+        {
+          "description": "Choose JSON, plain text, or a card image URL",
+          "enum": [
+            "json",
+            "text",
+            "image"
+          ],
+          "in": "query",
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "description": "Select the back of a double-faced card for image output. Omission selects the front",
+          "enum": [
+            "back"
+          ],
+          "in": "query",
+          "name": "face",
+          "type": "string"
+        },
+        {
+          "description": "Select an image variant. The default is display",
+          "enum": [
+            "png",
+            "small",
+            "normal",
+            "large",
+            "border_crop",
+            "art_crop",
+            "thumb",
+            "grid",
+            "display",
+            "crop",
+            "art"
+          ],
+          "in": "query",
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-manifest": {
+      "id": "scryfall-manifest",
+      "method": "GET",
+      "path": "/scryfall/cards/manifest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "es",
+            "fr",
+            "de",
+            "it",
+            "pt",
+            "ja",
+            "ko",
+            "ru",
+            "zhs",
+            "zht",
+            "he",
+            "la",
+            "grc",
+            "ar",
+            "sa",
+            "ph",
+            "qya",
+            "dw",
+            "tlh"
+          ]
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "released",
+            "imageupdated"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Printing language code",
+          "enum": [
+            "en",
+            "es",
+            "fr",
+            "de",
+            "it",
+            "pt",
+            "ja",
+            "ko",
+            "ru",
+            "zhs",
+            "zht",
+            "he",
+            "la",
+            "grc",
+            "ar",
+            "sa",
+            "ph",
+            "qya",
+            "dw",
+            "tlh"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        },
+        {
+          "description": "Descending ordering by release or image update",
+          "enum": [
+            "released",
+            "imageupdated"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string"
+        },
+        {
+          "description": "Page number starting at 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-named": {
+      "id": "scryfall-named",
+      "method": "GET",
+      "path": "/scryfall/cards/named",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "exact",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "fuzzy",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "json",
+            "text",
+            "image"
+          ]
+        },
+        {
+          "name": "face",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "back"
+          ]
+        },
+        {
+          "name": "version",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "png",
+            "small",
+            "normal",
+            "large",
+            "border_crop",
+            "art_crop",
+            "thumb",
+            "grid",
+            "display",
+            "crop",
+            "art"
+          ]
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact card name",
+          "in": "query",
+          "name": "exact",
+          "type": "string"
+        },
+        {
+          "description": "Partial or approximate card name",
+          "in": "query",
+          "name": "fuzzy",
+          "type": "string"
+        },
+        {
+          "description": "Set code from the sets index",
+          "in": "query",
+          "name": "set",
+          "type": "string"
+        },
+        {
+          "description": "Choose JSON, plain text, or a card image URL",
+          "enum": [
+            "json",
+            "text",
+            "image"
+          ],
+          "in": "query",
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "description": "Select the back of a double-faced card for image output. Omission selects the front",
+          "enum": [
+            "back"
+          ],
+          "in": "query",
+          "name": "face",
+          "type": "string"
+        },
+        {
+          "description": "Select an image variant. The default is display",
+          "enum": [
+            "png",
+            "small",
+            "normal",
+            "large",
+            "border_crop",
+            "art_crop",
+            "thumb",
+            "grid",
+            "display",
+            "crop",
+            "art"
+          ],
+          "in": "query",
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-random": {
+      "id": "scryfall-random",
+      "method": "GET",
+      "path": "/scryfall/cards/random",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "json",
+            "text",
+            "image"
+          ]
+        },
+        {
+          "name": "face",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "back"
+          ]
+        },
+        {
+          "name": "version",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "png",
+            "small",
+            "normal",
+            "large",
+            "border_crop",
+            "art_crop",
+            "thumb",
+            "grid",
+            "display",
+            "crop",
+            "art"
+          ]
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Optional Scryfall search expression up to 1,000 characters",
+          "in": "query",
+          "name": "q",
+          "type": "string"
+        },
+        {
+          "description": "Choose JSON, plain text, or a card image URL",
+          "enum": [
+            "json",
+            "text",
+            "image"
+          ],
+          "in": "query",
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "description": "Select the back of a double-faced card for image output. Omission selects the front",
+          "enum": [
+            "back"
+          ],
+          "in": "query",
+          "name": "face",
+          "type": "string"
+        },
+        {
+          "description": "Select an image variant. The default is display",
+          "enum": [
+            "png",
+            "small",
+            "normal",
+            "large",
+            "border_crop",
+            "art_crop",
+            "thumb",
+            "grid",
+            "display",
+            "crop",
+            "art"
+          ],
+          "in": "query",
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-rulings": {
+      "id": "scryfall-rulings",
+      "method": "GET",
+      "path": "/scryfall/cards/rulings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "kind",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "id",
+            "collector",
+            "multiverse",
+            "mtgo",
+            "arena"
+          ]
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "collector_number",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Card identifier namespace for rulings",
+          "enum": [
+            "id",
+            "collector",
+            "multiverse",
+            "mtgo",
+            "arena"
+          ],
+          "in": "query",
+          "name": "kind",
+          "required": true,
+          "type": "string",
+          "x-example": "collector"
+        },
+        {
+          "description": "ID in the namespace selected by kind",
+          "in": "query",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "Set code from the sets index",
+          "in": "query",
+          "name": "set",
+          "type": "string",
+          "x-example": "trc"
+        },
+        {
+          "description": "Printing collector number as text, including any suffix",
+          "in": "query",
+          "name": "collector_number",
+          "type": "string",
+          "x-example": "499"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-search": {
+      "id": "scryfall-search",
+      "method": "GET",
+      "path": "/scryfall/cards/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unique",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "cards",
+            "art",
+            "prints"
+          ]
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "name",
+            "set",
+            "released",
+            "rarity",
+            "color",
+            "usd",
+            "tix",
+            "eur",
+            "cmc",
+            "power",
+            "toughness",
+            "edhrec",
+            "penny",
+            "artist",
+            "review"
+          ]
+        },
+        {
+          "name": "dir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "auto",
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "include_extras",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "include_multilingual",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "include_variations",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "json",
+            "csv"
+          ]
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Scryfall search expression up to 1,000 characters",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "t:dragon r:mythic year>=2025"
+        },
+        {
+          "description": "Result deduplication mode",
+          "enum": [
+            "cards",
+            "art",
+            "prints"
+          ],
+          "in": "query",
+          "name": "unique",
+          "type": "string"
+        },
+        {
+          "description": "Sort field",
+          "enum": [
+            "name",
+            "set",
+            "released",
+            "rarity",
+            "color",
+            "usd",
+            "tix",
+            "eur",
+            "cmc",
+            "power",
+            "toughness",
+            "edhrec",
+            "penny",
+            "artist",
+            "review"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string",
+          "x-example": "usd"
+        },
+        {
+          "description": "Sort direction",
+          "enum": [
+            "auto",
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "dir",
+          "type": "string"
+        },
+        {
+          "description": "Include extra card types such as tokens and emblems",
+          "in": "query",
+          "name": "include_extras",
+          "type": "boolean"
+        },
+        {
+          "description": "Include cards printed in all languages",
+          "in": "query",
+          "name": "include_multilingual",
+          "type": "boolean"
+        },
+        {
+          "description": "Include rare print variations",
+          "in": "query",
+          "name": "include_variations",
+          "type": "boolean"
+        },
+        {
+          "description": "Page number starting at 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Return card list JSON or CSV text",
+          "enum": [
+            "json",
+            "csv"
+          ],
+          "in": "query",
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-advanced-filters": {
+      "id": "scryfall-advanced-filters",
+      "method": "GET",
+      "path": "/scryfall/cards/search/filters",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-catalog": {
+      "id": "scryfall-catalog",
+      "method": "GET",
+      "path": "/scryfall/catalog",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "card-names",
+            "artist-names",
+            "word-bank",
+            "supertypes",
+            "card-types",
+            "artifact-types",
+            "battle-types",
+            "creature-types",
+            "enchantment-types",
+            "land-types",
+            "planeswalker-types",
+            "spell-types",
+            "powers",
+            "toughnesses",
+            "loyalties",
+            "keyword-abilities",
+            "keyword-actions",
+            "ability-words",
+            "flavor-words",
+            "watermarks"
+          ]
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Scryfall catalog name",
+          "enum": [
+            "card-names",
+            "artist-names",
+            "word-bank",
+            "supertypes",
+            "card-types",
+            "artifact-types",
+            "battle-types",
+            "creature-types",
+            "enchantment-types",
+            "land-types",
+            "planeswalker-types",
+            "spell-types",
+            "powers",
+            "toughnesses",
+            "loyalties",
+            "keyword-abilities",
+            "keyword-actions",
+            "ability-words",
+            "flavor-words",
+            "watermarks"
+          ],
+          "in": "query",
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "x-example": "creature-types"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-filters": {
+      "id": "scryfall-filters",
+      "method": "GET",
+      "path": "/scryfall/filters",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-migrations": {
+      "id": "scryfall-migrations",
+      "method": "GET",
+      "path": "/scryfall/migrations",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Page number starting at 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-migration": {
+      "id": "scryfall-migration",
+      "method": "GET",
+      "path": "/scryfall/migrations/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Migration UUID from the migrations list",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "c0793a29-fc56-4af9-b334-ec9b012a9433"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-sets": {
+      "id": "scryfall-sets",
+      "method": "GET",
+      "path": "/scryfall/sets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-set": {
+      "id": "scryfall-set",
+      "method": "GET",
+      "path": "/scryfall/sets/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "kind",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "code",
+            "id",
+            "tcgplayer"
+          ]
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Set identifier namespace",
+          "enum": [
+            "code",
+            "id",
+            "tcgplayer"
+          ],
+          "in": "query",
+          "name": "kind",
+          "required": true,
+          "type": "string",
+          "x-example": "code"
+        },
+        {
+          "description": "ID in the selected set namespace",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "trk"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-symbology": {
+      "id": "scryfall-symbology",
+      "method": "GET",
+      "path": "/scryfall/symbology",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-parse-mana": {
+      "id": "scryfall-parse-mana",
+      "method": "GET",
+      "path": "/scryfall/symbology/parse-mana",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "cost",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "pretty",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Mana cost in Scryfall notation, such as RUx",
+          "in": "query",
+          "name": "cost",
+          "required": true,
+          "type": "string",
+          "x-example": "{2}{W}{U}"
+        },
+        {
+          "description": "Indent the JSON response",
+          "in": "query",
+          "name": "pretty",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-tagger-filters": {
+      "id": "scryfall-tagger-filters",
+      "method": "GET",
+      "path": "/scryfall/tagger/filters",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-printing-tag": {
+      "id": "scryfall-printing-tag",
+      "method": "GET",
+      "path": "/scryfall/tagger/printing/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact Printing tag slug",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "frame-eld-adventure"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "scryfall-tags": {
+      "id": "scryfall-tags",
+      "method": "GET",
+      "path": "/scryfall/tags",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "art_tags",
+            "oracle_tags"
+          ]
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "alias",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Tag dataset",
+          "enum": [
+            "art_tags",
+            "oracle_tags"
+          ],
+          "in": "query",
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "x-example": "oracle_tags"
+        },
+        {
+          "description": "Exact tag UUID",
+          "in": "query",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "Exact tag slug",
+          "in": "query",
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "description": "Exact published tag alias",
+          "in": "query",
+          "name": "alias",
+          "type": "string"
+        },
+        {
+          "description": "One-based page number",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Tags per page. Defaults to 20",
+          "in": "query",
+          "maximum": 50,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer",
+          "x-example": 3
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
